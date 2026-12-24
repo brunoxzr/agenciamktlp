@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "@fontsource-variable/red-hat-display/wght.css";
+@import "@fontsource-variable/red-hat-text/wght.css";
+
+/*
+  Identidade LP: tudo sai da logo.
+  - azul do P, grafite do L, branco do fundo
+  - .bowl  = a curva do P (reto à esquerda, redondo à direita)
+  - .balao = a ponta do P, que também é um balão de fala
+  - <Quadro> = o L virando canto de enquadramento de câmera
+*/
+@theme {
+  --color-lp: #2264ee;
+  --color-lp-deep: #1546b8;
+  --color-ink: #1f1f21;
+  --color-mist: #e6edfd;
+  --font-display: 'Red Hat Display Variable', system-ui, sans-serif;
+  --font-sans: 'Red Hat Text Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
+
+/* ============================ SITE ============================ */
+.site { background: #fff; color: var(--color-ink); font-size: 1.0625rem; line-height: 1.55; }
+.site :is(h1, h2, h3), .display { font-family: var(--font-display); font-weight: 800; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
+.site ::selection { background: var(--color-lp); color: #fff; }
+.site :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
+@media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+.titulo { font-size: clamp(2.3rem, 5.2vw, 4.4rem); }
+
+.bowl { border-radius: 4px 999px 999px 4px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 3.25rem;
+  padding: .75rem 1.9rem .75rem 1.4rem; border-radius: 4px 999px 999px 4px;
+  font-weight: 700; line-height: 1.15; transition: padding .3s cubic-bezier(.22,1,.36,1), background-color .2s, color .2s;
+}
+.btn:hover { padding-right: 2.6rem; }
+.btn-lp { background: var(--color-lp); color: #fff; } .btn-lp:hover { background: var(--color-lp-deep); }
+.btn-ink { background: var(--color-ink); color: #fff; } .btn-ink:hover { background: #000; }
+.btn-white { background: #fff; color: var(--color-ink); } .btn-white:hover { background: var(--color-mist); }
+
+/* ponta diagonal do P, embaixo à esquerda */
+.balao { position: relative; border-radius: 4px 3.5rem 3.5rem 0; }
+.balao::after { content: ''; position: absolute; left: 0; top: calc(100% - 1px); width: 3rem; height: 2.9rem; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+
+.campo {
+  width: 100%; min-height: 3.25rem; padding: .75rem 1rem; border: 2px solid #c9d3ea; border-radius: 4px; background: #fff;
+  color: var(--color-ink); font-size: 1rem; outline: none; transition: border-color .15s;
+}
+.campo:focus { border-color: var(--color-lp); }
+.campo::placeholder { color: #6d7586; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* =========================== PAINEL =========================== */
+:root {
+  --ui-canvas: #f3f5fa; --ui-surface: #ffffff; --ui-subtle: #edf1fa; --ui-border: #dde3ef; --ui-border-strong: #c3ccdd;
+  --ui-text: #1f1f21; --ui-text-soft: #4d5361; --ui-text-faint: #6a7182;
+  --ui-primary: #2264ee; --ui-primary-contrast: #fff; --ui-pos: #17713f; --ui-neg: #b3262e; --ui-warn: #8a5a00;
+}
+html[data-admin-theme="dark"] {
+  --ui-canvas: #131316; --ui-surface: #1b1b1f; --ui-subtle: #25262c; --ui-border: #2e3038; --ui-border-strong: #454853;
+  --ui-text: #f0f2f7; --ui-text-soft: #b5bac7; --ui-text-faint: #8e94a4;
+  --ui-primary: #3d78f5; --ui-pos: #5bd48d; --ui-neg: #ff8b8f; --ui-warn: #f0bf57;
+}
+html[data-admin-theme], html[data-admin-theme] body { background: var(--ui-canvas); color-scheme: light; }
+html[data-admin-theme="dark"], html[data-admin-theme="dark"] body { color-scheme: dark; }
+
+.ui-root { min-height: 100vh; background: var(--ui-canvas); color: var(--ui-text); font-size: 14px; line-height: 20px; }
+.ui-root :is(h1, h2, h3) { font-family: var(--font-display); letter-spacing: -.015em; }
+.ui-surface { background: var(--ui-surface); } .ui-subtle { background: var(--ui-subtle); }
+.hover\:ui-subtle:hover { background: var(--ui-subtle); }
+.ui-panel { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 4px 16px 16px 4px; }
+.ui-divide > * + * { border-top: 1px solid var(--ui-border); }
+.ui-soft { color: var(--ui-text-soft); } .ui-faint { color: var(--ui-text-faint); }
+.ui-pos { color: var(--ui-pos); } .ui-neg { color: var(--ui-neg); } .ui-warn { color: var(--ui-warn); } .ui-lp { color: var(--ui-primary); }
+.ui-b { border-color: var(--ui-border); }
+.ui-input {
+  width: 100%; background: var(--ui-surface); border: 1px solid var(--ui-border-strong); border-radius: 6px;
+  padding: 8px 12px; min-height: 38px; color: var(--ui-text); transition: border-color .15s;
+}
+.ui-input::placeholder { color: var(--ui-text-faint); }
+.ui-input:focus, .ui-input:focus-within { outline: none; border-color: var(--ui-primary); box-shadow: 0 0 0 1px var(--ui-primary); }
+textarea.ui-input { resize: vertical; }
+.ui-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 8px 18px 8px 14px;
+  border: 1px solid transparent; border-radius: 4px 999px 999px 4px; font-weight: 600; white-space: nowrap; transition: background-color .15s, opacity .15s;
+}
+.ui-btn:disabled { opacity: .5; }
+.ui-btn-primary { background: var(--ui-primary); color: var(--ui-primary-contrast); } .ui-btn-primary:hover:not(:disabled) { opacity: .88; }
+.ui-btn-ghost { border-color: var(--ui-border-strong); color: var(--ui-text-soft); } .ui-btn-ghost:hover { background: var(--ui-subtle); color: var(--ui-text); }
+.ui-btn-danger { border-color: var(--ui-border-strong); color: var(--ui-neg); } .ui-btn-danger:hover { background: var(--ui-subtle); }
+.ui-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; color: var(--ui-text-faint); }
+.ui-icon:hover { background: var(--ui-subtle); color: var(--ui-text); }
+.ui-root :is(button, a):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-table { width: 100%; }
+.ui-table th { text-align: left; padding: 10px 16px; font-weight: 600; font-size: 13px; color: var(--ui-text-faint); border-bottom: 1px solid var(--ui-border); white-space: nowrap; }
+.ui-table td { padding: 12px 16px; border-bottom: 1px solid var(--ui-border); color: var(--ui-text-soft); }
+.ui-table tbody tr:last-child td { border-bottom: 0; } .ui-table tbody tr:hover td { background: var(--ui-subtle); }
+.ui-badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 3px 999px 999px 3px; padding: 1px 10px 1px 7px; font-size: 12px; font-weight: 600; background: var(--ui-subtle); color: var(--ui-text-soft); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .ui-root *, .ui-root *::before, .ui-root *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
