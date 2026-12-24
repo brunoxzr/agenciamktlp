@@ -10,7 +10,7 @@ class SiteDefaults
         return match ($key) {
             'content' => [
                 'hero_title' => 'Sua loja no celular da cidade.',
-                'hero_text' => 'A gente grava, edita e divulga. Você só abre a porta.',
+                'hero_text' => 'Agência de vídeo em Assaí e região. A gente grava, edita e divulga.',
                 'hero_cta' => 'Pedir orçamento',
                 'wall_title' => 'Loja daqui. Vídeo nosso.',
                 'reel_video' => '/media/reel.mp4',
@@ -20,8 +20,8 @@ class SiteDefaults
                 'people_title' => 'Quem está por trás',
                 'faq_title' => 'Dúvidas',
                 'footer_title' => 'Bora gravar o seu?',
-                'seo_title' => 'Agência LP | Vídeo, edição e influenciadores em Assaí e região',
-                'seo_description' => 'Gravação, edição de Reels, drone, fotografia e campanhas com influenciadores locais em Assaí, Londrina, Ibiporã, Jataizinho e região.',
+                'seo_title' => 'Agência de vídeo e marketing em Assaí-PR | Agência LP',
+                'seo_description' => 'Gravação, edição de Reels, drone, fotos e criadores da região para a sua loja aparecer. Em Assaí, Londrina, Ibiporã e Jataizinho. Peça orçamento.',
             ],
             'company' => [
                 'name' => 'Agência LP | Marketing',

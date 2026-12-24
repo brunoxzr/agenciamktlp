@@ -28,8 +28,8 @@ class QuoteController extends Controller
             'city' => mb_substr((string) $request->string('cidade')->trim(), 0, 80),
             'creator' => $request->query('perfil') === 'criador',
         ])->withViewData(['seo' => [
-            'title' => 'Pedir orçamento | Agência LP',
-            'description' => 'Três perguntas rápidas e a Agência LP responde no seu WhatsApp.',
+            'title' => 'Orçamento de vídeo em Assaí e região | Agência LP',
+            'description' => 'Peça orçamento de gravação, edição de Reels, drone ou campanha com criadores. São três perguntas e a Agência LP responde no seu WhatsApp.',
         ]]);
     }
 

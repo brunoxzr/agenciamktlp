@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/quem-faz/{slug}', [SiteController::class, 'person']);
 Route::get('/privacidade', [SiteController::class, 'privacy']);
+Route::get('/robots.txt', [SiteController::class, 'robots']);
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap']);
 Route::get('/orcamento', [QuoteController::class, 'show'])->name('quote');
 Route::middleware('throttle:formulario')->group(function () {
